@@ -46,12 +46,17 @@ if (photoGrid) {
     '_1GiLaHilK4', '3A6LRQIsbA4', 'Ru69tcUFxRY', '2bsSouRyi3A',
     '7r4_aGvWuy0', 'kZ-WYtNGORc', 'seIq4deLskc'
   ];
-  const videoProjects = videoIds.map((id) => ({
-    id,
-    context: id === '_1GiLaHilK4'
-      ? 'University assignment.'
-      : 'Official school assignment · Camera and editing by me.'
-  }));
+  const videoProjects = [
+    ...videoIds.map((id) => ({
+      id,
+      context: id === '_1GiLaHilK4'
+        ? 'University assignment.'
+        : 'Official school assignment · Camera and editing by me.'
+    })),
+    { id: 'UoV_iWY_c3Y', context: 'Individual academic assignment · Camera and editing by me.' },
+    { id: '9zxWZ3X6RAs', context: 'Group academic assignment · My main contribution was editing.' },
+    { id: 'oBA6vGcPmKE', context: 'Group academic assignment · My main contribution was editing.' }
+  ];
   const videoSection = document.createElement('section');
   videoSection.className = 'videography-section';
   videoSection.innerHTML = `
@@ -70,10 +75,7 @@ if (photoGrid) {
     </div>
     <h3 class="video-subheading">Original video</h3>
     <div class="video-grid wix-video-grid">
-      <article class="video-project-card"><iframe src="https://www.youtube-nocookie.com/embed/UoV_iWY_c3Y?rel=0&amp;modestbranding=1" title="University campaign video assignment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="video-youtube-link" href="https://youtu.be/UoV_iWY_c3Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><p class="work-context">Individual academic assignment · Camera and editing by me.</p></article>
-      <article class="video-project-card"><iframe src="https://www.youtube-nocookie.com/embed/9zxWZ3X6RAs?rel=0&amp;modestbranding=1" title="Group academic video assignment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="video-youtube-link" href="https://youtu.be/9zxWZ3X6RAs" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><p class="work-context">Group academic assignment · My main contribution was editing.</p></article>
       <article class="video-project-card"><video controls preload="metadata" src="assets/TVC/Intro Logo Yujo version 2.mp4"></video><p class="work-context">Individual academic assignment prepared for client submission · Edited by me; not a client commission.</p></article>
-      <article class="video-project-card"><iframe src="https://www.youtube-nocookie.com/embed/oBA6vGcPmKE?rel=0&amp;modestbranding=1" title="Group montage and broadcast assignment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="video-youtube-link" href="https://youtu.be/oBA6vGcPmKE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><p class="work-context">Group academic assignment · My main contribution was editing.</p></article>
     </div>`;
 
   videoSection.querySelectorAll('.video-poster').forEach((button) => {
