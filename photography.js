@@ -73,6 +73,19 @@ if (photoGrid) {
         <p class="work-context">${context}</p>
       </article>`).join('')}
     </div>
+    <h3 class="video-subheading">Short-form Reels</h3>
+    <p class="work-context">Selected reel with source and contribution shown below.</p>
+    <div class="reel-grid">
+      <article class="reel-card">
+        <a class="reel-poster" href="https://vimeo.com/1256077756/6bedf1ab5a?fl=tl&amp;fe=ec" target="_blank" rel="noopener noreferrer" aria-label="Watch REEL PODCAST on Vimeo">
+          <img src="https://i.vimeocdn.com/video/2238698549-cba2dd778dec9b1d83933fe76d12bf5681d8adfc05bd44bf961206e5c8ffa748-d_640x1138?region=us" alt="REEL PODCAST preview" loading="lazy">
+          <span class="video-play" aria-hidden="true">▶</span>
+        </a>
+        <h4>REEL PODCAST</h4>
+        <p class="work-context">Client work · Editing only.</p>
+        <a class="video-youtube-link" href="https://vimeo.com/1256077756/6bedf1ab5a?fl=tl&amp;fe=ec" target="_blank" rel="noopener noreferrer">Watch on Vimeo ↗</a>
+      </article>
+    </div>
     <h3 class="video-subheading">Original video</h3>
     <div class="video-grid wix-video-grid">
       <article class="video-project-card"><video controls preload="metadata" src="assets/TVC/Intro Logo Yujo version 2.mp4"></video><p class="work-context">Individual academic assignment prepared for client submission · Edited by me; not a client commission.</p></article>
