@@ -258,10 +258,13 @@ if (!category) {
   const renderNote = (note, className = 'work-context') => note ? `<p class="${className}">${note}</p>` : '';
   const renderItems = (items) => items.map((item) => {
     if (item.embed) {
-      return `<a class="embed-artwork-card" href="${item.embed}" target="_blank" rel="noopener noreferrer" aria-label="Open ${item.title} artwork"><span>${categoryKey === 'magazine' ? 'Magazine' : 'Brand artwork'} ↗</span><h2>${item.title}</h2>${renderNote(item.note)}<b>View artwork ↗</b></a>`;
+      if (categoryKey === 'magazine') {
+        return `<section class="magazine-embed"><h2>${item.title}</h2>${renderNote(item.note)}<iframe src="${item.embed}" title="${item.title} magazine flipbook" loading="lazy" allowfullscreen seamless></iframe></section>`;
+      }
+      return `<section class="brandbook-embed"><h3>${item.title}</h3>${renderNote(item.note)}<iframe src="${item.embed}" title="${item.title}" loading="lazy" allowfullscreen seamless></iframe></section>`;
     }
     if (item.images) {
-      const carousel = item.images.map((image, index) => `<figure><img src="${image}" alt="${item.title} ${categoryKey === 'ui-ux' ? 'screen' : 'social media design'} ${index + 1}" loading="lazy" decoding="async"></figure>`).join('');
+      const carousel = item.images.map((image, index) => `<figure class="artwork-skeleton"><img src="${image}" alt="${item.title} ${categoryKey === 'ui-ux' ? 'screen' : 'social media design'} ${index + 1}" loading="lazy" decoding="async"></figure>`).join('');
       const linkLabel = item.linkLabel || `IG ${item.subtitle} ↗`;
       const projectClass = categoryKey === 'ui-ux' ? `uiux-project uiux-project-${item.galleryClass}` : 'social-design-group';
       const noteClass = categoryKey === 'ui-ux' ? 'uiux-project-note' : 'social-design-note';
@@ -269,7 +272,7 @@ if (!category) {
     }
     if (item.image) {
       const caption = item.title || item.note ? `<figcaption>${item.title ? `<strong>${item.title}</strong>` : ''}${renderNote(item.note)}</figcaption>` : '';
-      return `<figure><img src="${item.image}" alt="${item.title || category.title}" loading="lazy" decoding="async">${caption}</figure>`;
+      return `<figure class="artwork-skeleton"><img src="${item.image}" alt="${item.title || category.title}" loading="lazy" decoding="async">${caption}</figure>`;
     }
     if (item.href) {
       return `<a class="design-link-card" href="${item.href}" target="_blank" rel="noopener noreferrer"><span>${item.subtitle || 'View work ↗'}</span><h2>${item.title}</h2></a>`;

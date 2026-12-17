@@ -4,6 +4,7 @@ if (photoGrid) {
   const block = photoGrid.closest('.photo-page-block');
   const makeFigure = (src, alt) => {
     const figure = document.createElement('figure');
+    figure.className = 'artwork-skeleton';
     const image = document.createElement('img');
     image.src = src;
     image.alt = alt;
@@ -66,7 +67,7 @@ if (photoGrid) {
     <p class="work-context">Project source and contribution are shown under each video.</p>
     <div class="video-grid">
       ${videoProjects.map(({ id, context }) => `<article class="video-card" data-video-id="${id}">
-        <a class="video-poster" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="Watch videography video on YouTube">
+        <a class="video-poster artwork-skeleton" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="Watch videography video on YouTube">
           <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="YouTube videography thumbnail" loading="lazy" decoding="async">
           <span class="video-play" aria-hidden="true">▶</span>
         </a>
@@ -78,7 +79,7 @@ if (photoGrid) {
     <p class="work-context">Selected reel with source and contribution shown below.</p>
     <div class="reel-grid">
       <article class="reel-card">
-        <a class="reel-poster" href="https://vimeo.com/1256077756/6bedf1ab5a?fl=tl&amp;fe=ec" target="_blank" rel="noopener noreferrer" aria-label="Watch REEL PODCAST on Vimeo">
+        <a class="reel-poster artwork-skeleton" href="https://vimeo.com/1256077756/6bedf1ab5a?fl=tl&amp;fe=ec" target="_blank" rel="noopener noreferrer" aria-label="Watch REEL PODCAST on Vimeo">
           <img src="https://i.vimeocdn.com/video/2238698549-cba2dd778dec9b1d83933fe76d12bf5681d8adfc05bd44bf961206e5c8ffa748-d_640x1138?region=us" alt="REEL PODCAST preview" loading="lazy" decoding="async">
           <span class="video-play" aria-hidden="true">▶</span>
         </a>

@@ -1,5 +1,18 @@
 const artworkSelector = '.design-gallery figure img, .social-design-gallery figure img, .uiux-project-gallery figure img, .photo-category-grid figure img, .project-detail-gallery figure img';
 const artworkImages = document.querySelectorAll(artworkSelector);
+const skeletonImages = document.querySelectorAll('.artwork-skeleton img');
+
+skeletonImages.forEach((image) => {
+  const container = image.closest('.artwork-skeleton');
+  container.setAttribute('aria-busy', 'true');
+  const markLoaded = () => {
+    container.classList.add('is-loaded');
+    container.setAttribute('aria-busy', 'false');
+  };
+  image.addEventListener('load', markLoaded, { once: true });
+  image.addEventListener('error', markLoaded, { once: true });
+  if (image.complete) markLoaded();
+});
 
 if (artworkImages.length) {
   const dialog = document.createElement('dialog');
