@@ -161,7 +161,7 @@ body:not(#top) main > .gallery-section, body:not(#top) main > .contact-section {
 .reel-card h4 { margin: 12px 0 4px; color: var(--ink); font-size: 18px; }
 .reel-card .work-context { margin: 0; }
 .video-card { min-width: 0; }
-.video-poster { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 0; background: #111; cursor: pointer; }
+.video-poster { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; background: #111; }
 .video-poster img { width: 100%; height: 100%; object-fit: cover; }
 .video-play { position: absolute; top: 50%; left: 50%; display: grid; width: 58px; height: 58px; place-items: center; border-radius: 50%; background: #e92732; color: #fff; font-size: 22px; transform: translate(-50%, -50%); }
 .video-youtube-link { display: inline-block; margin-top: 9px; color: var(--blue); font-size: 12px; font-weight: 700; }
@@ -201,6 +201,12 @@ body:not(#top) main > .gallery-section, body:not(#top) main > .contact-section {
 .design-gallery .design-link-card:nth-child(even) { background: #e92732; }
 .design-gallery .design-link-card > span { font-size: 13px; }
 .design-gallery .design-link-card h2 { margin: 0; font-size: 27px; }
+.embed-artwork-card { display: flex; min-height: 250px; flex-direction: column; justify-content: space-between; padding: 24px; border-radius: 17px; background: var(--blue); color: #fff; }
+.embed-artwork-card:nth-child(even) { background: #e92732; }
+.embed-artwork-card > span { font-size: 13px; }
+.embed-artwork-card h2 { margin: 18px 0; font-size: 27px; }
+.embed-artwork-card .work-context { margin: 0; color: rgba(255,255,255,.82); }
+.embed-artwork-card b { font-size: 14px; }
 .design-text-item { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); color: #6a85b5; font-size: 16px; }
 body[data-category="brand-identity"] .design-subgroup:first-of-type .design-gallery { grid-template-columns: 1fr; width: min(980px, 100%); margin: 0 auto; align-items: start; }
 .brandbook-embed { width: 100%; min-width: 0; margin-bottom: 90px; }

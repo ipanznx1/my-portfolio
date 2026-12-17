@@ -8,6 +8,7 @@ if (photoGrid) {
     image.src = src;
     image.alt = alt;
     image.loading = 'lazy';
+    image.decoding = 'async';
     figure.appendChild(image);
     return figure;
   };
@@ -65,10 +66,10 @@ if (photoGrid) {
     <p class="work-context">Project source and contribution are shown under each video.</p>
     <div class="video-grid">
       ${videoProjects.map(({ id, context }) => `<article class="video-card" data-video-id="${id}">
-        <button class="video-poster" type="button" aria-label="Play videography video">
-          <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="YouTube videography thumbnail">
+        <a class="video-poster" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="Watch videography video on YouTube">
+          <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="YouTube videography thumbnail" loading="lazy" decoding="async">
           <span class="video-play" aria-hidden="true">▶</span>
-        </button>
+        </a>
         <a class="video-youtube-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
         <p class="work-context">${context}</p>
       </article>`).join('')}
@@ -78,7 +79,7 @@ if (photoGrid) {
     <div class="reel-grid">
       <article class="reel-card">
         <a class="reel-poster" href="https://vimeo.com/1256077756/6bedf1ab5a?fl=tl&amp;fe=ec" target="_blank" rel="noopener noreferrer" aria-label="Watch REEL PODCAST on Vimeo">
-          <img src="https://i.vimeocdn.com/video/2238698549-cba2dd778dec9b1d83933fe76d12bf5681d8adfc05bd44bf961206e5c8ffa748-d_640x1138?region=us" alt="REEL PODCAST preview" loading="lazy">
+          <img src="https://i.vimeocdn.com/video/2238698549-cba2dd778dec9b1d83933fe76d12bf5681d8adfc05bd44bf961206e5c8ffa748-d_640x1138?region=us" alt="REEL PODCAST preview" loading="lazy" decoding="async">
           <span class="video-play" aria-hidden="true">▶</span>
         </a>
         <h4>REEL PODCAST</h4>
@@ -91,12 +92,5 @@ if (photoGrid) {
       <article class="video-project-card"><video controls preload="metadata" src="assets/TVC/Intro Logo Yujo version 2.mp4"></video><p class="work-context">Individual academic assignment prepared for client submission · Edited by me; not a client commission.</p></article>
     </div>`;
 
-  videoSection.querySelectorAll('.video-poster').forEach((button) => {
-    button.addEventListener('click', () => {
-      const card = button.closest('.video-card');
-      const id = card.dataset.videoId;
-      card.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&autoplay=1" title="Videography project ${id}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="video-youtube-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>`;
-    });
-  });
   block.appendChild(videoSection);
 }

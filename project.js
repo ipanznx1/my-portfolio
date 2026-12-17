@@ -112,7 +112,7 @@ if (!project) {
 
   const sections = project.sections.map((section, index) => {
     const slug = `project-section-${index + 1}`;
-    const images = (section.images || []).map((image) => `<figure${image.featured ? ' class="project-detail-featured"' : ''}><img src="${image.src}" alt="${image.alt}" loading="lazy"></figure>`).join('');
+    const images = (section.images || []).map((image) => `<figure${image.featured ? ' class="project-detail-featured"' : ''}><img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async"></figure>`).join('');
     const video = section.video ? `<div class="project-detail-video"><video controls preload="metadata" playsinline aria-label="${project.title} ${section.subtitle || 'video'}" src="${section.video}">Your browser does not support video playback.</video>${section.note ? `<p class="work-context">${section.note}</p>` : ''}</div>` : '';
     const qr = section.qr ? `<div class="project-qr"><h3>Scan here !!!</h3>${section.subtitle ? `<p>${section.subtitle}</p>` : ''}<img src="${section.qr}" alt="${project.title} app QR code"><a href="${section.link}" target="_blank" rel="noopener noreferrer">${section.linkText} ↗</a></div>` : '';
     const link = section.link && !section.qr ? `<a class="project-link" href="${section.link}" target="_blank" rel="noopener noreferrer">${section.linkText} ↗</a>` : '';
