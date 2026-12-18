@@ -72,6 +72,8 @@ const projectData = {
         { src: 'assets/FINAL YEAR PROJECT/MEOWTRACK/CHARACTER/Asset 121.png', alt: 'Meowtrack preferences character' }
       ] },
       { title: 'Augmented Reality (AR)', qr: 'assets/final-year-project/project-33.jpg', link: 'https://github.com/ipanznx1/Meowtrack-AR-Game/releases/tag/v1.1.0', linkText: 'App (APK file)' },
+      { title: 'Tutorial', subtitle: 'MEOWTRACK APP TUTORIAL', youtubeId: 'y6zrUxHMFSs' },
+      { title: 'Tutorial', subtitle: 'TUTORIAL FOR AR MEOWTRACK', video: 'assets/FINAL YEAR PROJECT/MEOWTRACK/AR TUTORIAL.mp4' },
       { title: 'Minor Item', subtitle: 'Poster Teaser, Follow - Up, Launching', images: [
         { src: 'assets/FINAL YEAR PROJECT/MEOWTRACK/POSTER TFL 1.jpg', alt: 'Meowtrack teaser poster' },
         { src: 'assets/FINAL YEAR PROJECT/MEOWTRACK/POSTER TFL 2.jpg', alt: 'Meowtrack follow-up poster' },
@@ -114,11 +116,12 @@ if (!project) {
     const slug = `project-section-${index + 1}`;
     const images = (section.images || []).map((image) => `<figure class="artwork-skeleton${image.featured ? ' project-detail-featured' : ''}"><img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async"></figure>`).join('');
     const video = section.video ? `<div class="project-detail-video"><video controls preload="metadata" playsinline aria-label="${project.title} ${section.subtitle || 'video'}" src="${section.video}">Your browser does not support video playback.</video>${section.note ? `<p class="work-context">${section.note}</p>` : ''}</div>` : '';
+    const youtube = section.youtubeId ? `<div class="project-youtube"><a class="video-poster" href="https://youtu.be/${section.youtubeId}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${section.subtitle || project.title} on YouTube"><img src="https://i.ytimg.com/vi/${section.youtubeId}/hqdefault.jpg" alt="${section.subtitle || project.title} YouTube thumbnail" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span></a><a class="project-link" href="https://youtu.be/${section.youtubeId}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>` : '';
     const qr = section.qr ? `<div class="project-qr"><h3>Scan here !!!</h3>${section.subtitle ? `<p>${section.subtitle}</p>` : ''}<img src="${section.qr}" alt="${project.title} app QR code"><a href="${section.link}" target="_blank" rel="noopener noreferrer">${section.linkText} ↗</a></div>` : '';
     const link = section.link && !section.qr ? `<a class="project-link" href="${section.link}" target="_blank" rel="noopener noreferrer">${section.linkText} ↗</a>` : '';
     const gallery = section.images?.length ? `<div class="project-detail-gallery">${images}</div>` : '';
     const typeClass = section.subtitle ? ` project-detail-group--${section.subtitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}` : '';
-    return `<section class="project-detail-group${typeClass}" id="${slug}"><div class="project-detail-heading"><span>${String(index + 1).padStart(2, '0')}</span><div><p>${section.title}</p><h2>${section.subtitle || section.title}</h2></div></div>${gallery}${video}${qr}${link}</section>`;
+    return `<section class="project-detail-group${typeClass}" id="${slug}"><div class="project-detail-heading"><span>${String(index + 1).padStart(2, '0')}</span><div><p>${section.title}</p><h2>${section.subtitle || section.title}</h2></div></div>${gallery}${youtube}${video}${qr}${link}</section>`;
   }).join('');
   const projectFacts = [
     ['Project type', project.projectType],

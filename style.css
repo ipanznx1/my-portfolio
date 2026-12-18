@@ -273,6 +273,9 @@ body[data-category="banners"] .design-subgroup#sampul-raya .design-gallery { gri
 .project-detail-video { width: min(100%, 960px); margin: 0 auto; }
 .project-detail-video video { display: block; width: auto; height: auto; max-width: 100%; max-height: 75vh; margin: 0 auto; background: #111; }
 .project-detail-video .work-context { margin: 12px 0 0; text-align: center; }
+.project-youtube { width: min(100%, 960px); margin: 0 auto; }
+.project-youtube .video-poster { width: 100%; }
+.project-youtube .project-link { display: block; width: max-content; margin: 18px auto 0; }
 .work-context { margin: 9px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .design-gallery figcaption .work-context { margin: 5px 0 0; font-size: 12px; font-weight: 400; }
 .design-gallery figcaption strong { display: block; }
